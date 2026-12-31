@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>얼룩말영어학원 수현T | ZEBRA 고사성어 · 영어 이디엄 &amp; 문화 은유 랩</title>
+<style>
+  :root {
+    --navy: #1e3a5f;
+    --ice: #f3f6fa;
+    --surface: #ffffff;
+    --surface-2: #f8fafc;
+    --border: #d9e2ec;
+    --text: #102a43;
+    --text-sub: #486581;
+    --text-muted: #627d98;
+    --accent: #2563eb;
+    --accent-soft: #eff6ff;
+    --violet: #7c3aed;
+    --violet-soft: #f5f3ff;
+    --emerald: #059669;
+    --emerald-soft: #ecfdf5;
+    --amber: #d97706;
+    --amber-soft: #fffbeb;
+    --rose: #e11d48;
+    --rose-soft: #fff1f2;
+    --teal: #0f766e;
+    --teal-soft: #f0fdfa;
+    --shadow-sm: 0 2px 10px rgba(16, 42, 67, 0.06);
+    --shadow-md: 0 10px 28px rgba(16, 42, 67, 0.11);
+    --radius: 16px;
+  }
+  [data-theme="dark"] {
+    --navy: #3b82f6;
+    --ice: #0b1320;
+    --surface: #131f33;
+    --surface-2: #1b2b45;
+    --border: #273c5c;
+    --text: #f0f4f8;
+    --text-sub: #bcccdc;
+    --text-muted: #829ab1;
+    --accent: #60a5fa;
+    --accent-soft: rgba(96,165,250,0.16);
+    --violet: #a78bfa;
+    --violet-soft: rgba(167,139,250,0.16);
+    --emerald: #34d399;
+    --emerald-soft: rgba(52,211,153,0.15);
+    --amber: #fbbf24;
+    --amber-soft: rgba(251,191,36,0.15);
+    --rose: #fb7185;
+    --rose-soft: rgba(251,113,133,0.16);
+    --teal: #2dd4bf;
+    --teal-soft: rgba(45,212,191,0.14);
+    --shadow-sm: 0 2px 10px rgba(0,0,0,0.35);
+    --shadow-md: 0 10px 28px rgba(0,0,0,0.5);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+    background: var(--ice);
+    color: var(--text);
+    line-height: 1.58;
+    min-height: 100vh;
+    transition: background 0.2s, color 0.2s;
+  }
+  .zebra-stripe {
+    height: 6px; width: 100%;
+    background: repeating-linear-gradient(-45deg, #1e3a5f 0px, #1e3a5f 5px, #ffffff 5px, #ffffff 10px);
+    position: sticky; top: 0; z-index: 80;
+  }
+  [data-theme="dark"] .zebra-stripe {
+    background: repeating-linear-gradient(-45deg, #3b82f6 0px, #3b82f6 5px, #0b1320 5px, #0b1320 10px);
+  }
+  header { background: var(--surface); border-bottom: 1px solid var(--border); position: sticky; top: 6px; z-index: 70; box-shadow: var(--shadow-sm); }
+  .header-inner { max-width: 1140px; margin: 0 auto; padding: 12px 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+  .brand { display: flex; align-items: center; gap: 11px; cursor: pointer; }
+  .brand-logo { width: 42px; height: 42px; border-radius: 12px; background: linear-gradient(135deg, #1e3a5f, #7c3aed, #059669); color: #fff; display: grid; place-items: center; font-size: 21px; box-shadow: 0 4px 12px rgba(30,58,95,0.28); flex-shrink: 0; }
+  .brand h1 { font-size: 1.08rem; font-weight: 900; letter-spacing: -0.02em; display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+  .brand p { font-size: 0.76rem; color: var(--text-muted); }
+  .pill { font-size: 0.7rem; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: var(--violet-soft); color: var(--violet); }
+  .top-actions { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+
+  .btn { border: 1px solid var(--border); background: var(--surface-2); color: var(--text); padding: 7px 13px; border-radius: 10px; font-size: 0.82rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; transition: all 0.15s; white-space: nowrap; }
+  .btn:hover:not(:disabled) { transform: translateY(-1px); border-color: var(--accent); color: var(--accent); }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-primary { background: #1e3a5f; color: #fff; border-color: #1e3a5f; }
+  .btn-primary:hover:not(:disabled) { background: #2c5282; color: #fff; }
+  [data-theme="dark"] .btn-primary { background: #2563eb; border-color: #2563eb; }
+  .btn-emerald { background: var(--emerald); color: #fff; border-color: var(--emerald); }
+  .btn-emerald:hover:not(:disabled) { opacity: 0.92; color: #fff; }
+  .btn-violet { background: var(--violet); color: #fff; border-color: var(--violet); }
+  .btn-violet:hover:not(:disabled) { opacity: 0.92; color: #fff; }
+  .btn-amber { background: var(--amber); color: #fff; border-color: var(--amber); }
+  .btn-danger { background: var(--rose-soft); color: var(--rose); border-color: rgba(225,29,72,0.35); }
+  .btn-danger:hover:not(:disabled) { background: var(--rose); color: #fff; }
+  .btn-sm { padding: 5px 10px; font-size: 0.76rem; border-radius: 8px; }
+
+  .game-nav { background: var(--surface-2); border-bottom: 1px solid var(--border); overflow-x: auto; }
+  .game-nav-inner { max-width: 1140px; margin: 0 auto; padding: 8px 16px; display: flex; align-items: center; gap: 7px; }
+  .nav-tab { border: 1px solid var(--border); background: var(--surface); color: var(--text-sub); padding: 6px 12px; border-radius: 999px; font-size: 0.79rem; font-weight: 800; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 5px; transition: all 0.15s; }
+  .nav-tab:hover { border-color: var(--accent); color: var(--accent); }
+  .nav-tab.active { background: #1e3a5f; color: #fff; border-color: #1e3a5f; }
+  [data-theme="dark"] .nav-tab.active { background: #3b82f6; border-color: #3b82f6; }
+  .nav-count { font-size: 0.67rem; padding: 1px 6px; border-radius: 999px; background: rgba(128,128,128,0.16); }
+  .nav-tab.active .nav-count { background: rgba(255,255,255,0.25); color: #fff; }
+
+  main { max-width: 1140px; margin: 0 auto; padding: 20px 16px 64px; }
+
+  .hero-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 13px; margin-bottom: 18px; }
+  .stat-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 15px 16px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 7px; }
+  .stat-top { display: flex; justify-content: space-between; font-size: 0.78rem; font-weight: 700; color: var(--text-muted); }
+  .stat-num { font-size: 1.35rem; font-weight: 900; }
+  .bar-track { height: 8px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 999px; transition: width 0.35s ease; }
+
+  .hub-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; margin-bottom: 18px; }
+  .hub-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 19px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; justify-content: space-between; gap: 12px; position: relative; overflow: hidden; transition: transform 0.16s, box-shadow 0.16s; }
+  .hub-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: var(--accent); }
+  .hub-bar { position: absolute; top: 0; left: 0; right: 0; height: 4px; }
+  .order-tag { font-size: 0.71rem; font-weight: 800; padding: 3px 9px; border-radius: 999px; }
+  .hub-icon { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; font-size: 22px; flex-shrink: 0; }
+  .hub-title { font-size: 1.06rem; font-weight: 900; }
+  .hub-sub { font-size: 0.76rem; color: var(--text-muted); margin-top: 2px; }
+  .hub-desc { font-size: 0.83rem; color: var(--text-sub); }
+  .tag-row { display: flex; flex-wrap: wrap; gap: 5px; }
+  .mini-tag { font-size: 0.7rem; font-weight: 700; padding: 2px 7px; border-radius: 6px; background: var(--surface-2); border: 1px solid var(--border); color: var(--text-muted); }
+
+  .stage-shell { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 20px; box-shadow: var(--shadow-sm); }
+  .stage-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding-bottom: 14px; margin-bottom: 16px; border-bottom: 1px dashed var(--border); }
+  .stage-dots { display: flex; flex-wrap: wrap; gap: 6px; }
+  .case-dot { width: 32px; height: 32px; border-radius: 9px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text-sub); font-size: 0.8rem; font-weight: 800; cursor: pointer; display: grid; place-items: center; }
+  .case-dot.active { background: #1e3a5f; color: #fff; border-color: #1e3a5f; }
+  [data-theme="dark"] .case-dot.active { background: #3b82f6; border-color: #3b82f6; }
+  .case-dot.done { background: var(--emerald-soft); color: var(--emerald); border-color: var(--emerald); }
+  .case-dot.done.active { background: var(--emerald); color: #fff; }
+
+  .callout { border-radius: 12px; padding: 12px 15px; font-size: 0.86rem; margin-bottom: 14px; border: 1px solid var(--border); }
+  .callout.emerald { background: var(--emerald-soft); border-color: rgba(5,150,105,0.35); }
+  .callout.violet { background: var(--violet-soft); border-color: rgba(124,58,237,0.35); }
+  .callout.amber { background: var(--amber-soft); border-color: rgba(217,119,6,0.35); }
+  .callout.rose { background: var(--rose-soft); border-color: rgba(225,29,72,0.35); }
+  .callout.accent { background: var(--accent-soft); border-color: rgba(37,99,235,0.35); }
+
+  /* ==================== LOGIC GRID STYLES ==================== */
+  .logic-layout { display: grid; grid-template-columns: 1fr 1.2fr; gap: 18px; align-items: start; }
+  .clue-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; }
+  .clue-item { padding: 8px 10px; border-radius: 9px; font-size: 0.85rem; cursor: pointer; display: flex; gap: 8px; align-items: flex-start; transition: background 0.12s; border: 1px solid transparent; margin-bottom: 5px; }
+  .clue-item:hover { background: var(--surface); border-color: var(--border); }
+  .clue-item.checked { text-decoration: line-through; opacity: 0.55; }
+  .clue-num { min-width: 22px; height: 22px; border-radius: 50%; background: var(--navy); color: #fff; font-size: 0.72rem; font-weight: 900; display: grid; place-items: center; flex-shrink: 0; margin-top: 2px; }
+
+  .grid-wrap { overflow-x: auto; padding: 4px 0; }
+  .logic-tbl { border-collapse: collapse; margin: 0 auto; user-select: none; }
+  .logic-tbl th, .logic-tbl td { border: 1px solid var(--border); text-align: center; }
+  .logic-tbl th.cat-head { background: #1e3a5f; color: #fff; font-size: 0.76rem; font-weight: 900; padding: 5px 8px; }
+  [data-theme="dark"] .logic-tbl th.cat-head { background: #2563eb; }
+  .logic-tbl th.sub-col { background: var(--surface-2); color: var(--text); font-size: 0.75rem; font-weight: 800; padding: 6px 5px; min-width: 56px; max-width: 68px; word-break: keep-all; }
+  .logic-tbl th.sub-row { background: var(--surface-2); color: var(--text); font-size: 0.76rem; font-weight: 800; padding: 6px 9px; text-align: right; white-space: nowrap; }
+  .logic-tbl td.dead { background: transparent; border: none; }
+  .logic-tbl .thick-r { border-right: 2.5px solid var(--navy); }
+  .logic-tbl .thick-b { border-bottom: 2.5px solid var(--navy); }
+  .grid-cell {
+    width: 48px; height: 42px; cursor: pointer; font-size: 1.15rem; font-weight: 900;
+    background: var(--surface); transition: background 0.12s;
+  }
+  .grid-cell:hover { background: var(--accent-soft); }
+  .grid-cell.val-x { color: var(--rose); background: var(--rose-soft); }
+  .grid-cell.val-o { color: var(--emerald); background: var(--emerald-soft); }
+  .grid-cell.err-flash { box-shadow: inset 0 0 0 2.5px var(--rose); }
+
+  /* ==================== CONNECTIONS (4x4 METAPHOR) STYLES ==================== */
+  .solved-group { border-radius: 13px; padding: 12px 16px; margin-bottom: 10px; text-align: center; border: 1.5px solid transparent; }
+  .solved-group.emerald { background: var(--emerald-soft); border-color: var(--emerald); }
+  .solved-group.accent  { background: var(--accent-soft);  border-color: var(--accent); }
+  .solved-group.violet  { background: var(--violet-soft);  border-color: var(--violet); }
+  .solved-group.amber   { background: var(--amber-soft);   border-color: var(--amber); }
+
+  .conn-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; margin: 14px 0; }
+  .conn-tile {
+    min-height: 70px; border: 1.5px solid var(--border); background: var(--surface-2); color: var(--text);
+    border-radius: 12px; padding: 9px 8px; font-size: 0.84rem; font-weight: 800;
+    cursor: pointer; display: flex; align-items: center; justify-content: center; text-align: center;
+    line-height: 1.35; transition: all 0.13s; word-break: keep-all;
+  }
+  .conn-tile:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .conn-tile.selected { background: #1e3a5f; color: #fff; border-color: #1e3a5f; transform: translateY(-2px); box-shadow: var(--shadow-sm); }
+  [data-theme="dark"] .conn-tile.selected { background: #3b82f6; border-color: #3b82f6; }
+
+  .life-dots { display: inline-flex; gap: 5px; align-items: center; }
+  .life-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--emerald); }
+  .life-dot.lost { background: var(--border); }
+
+  /* ==================== SITUATION QUIZ ==================== */
+  .choice-list { display: flex; flex-direction: column; gap: 9px; margin-bottom: 14px; }
+  .choice-card { border: 1.5px solid var(--border); background: var(--surface-2); border-radius: 12px; padding: 12px 14px; cursor: pointer; transition: all 0.15s; text-align: left; color: var(--text); font-size: 0.88rem; line-height: 1.55; width: 100%; }
+  .choice-card:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-soft); }
+  .choice-card.correct { border-color: var(--emerald); background: var(--emerald-soft); }
+  .choice-card.wrong { border-color: var(--rose); background: var(--rose-soft); }
+  .choice-card:disabled { cursor: default; }
+
+  .text-input { width: 100%; border: 1.5px solid var(--border); background: var(--surface-2); color: var(--text); padding: 10px 12px; border-radius: 10px; font-size: 0.88rem; outline: none; }
+  .text-input:focus { border-color: var(--accent); }
+
+  /* 모달 & 토스트 */
+  .modal-backdrop { position: fixed; inset: 0; background: rgba(10,22,40,0.62); backdrop-filter: blur(3px); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 120; }
+  .modal-backdrop.open { display: flex; }
+  .modal { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; width: 100%; max-width: 620px; max-height: 86vh; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,0.35); }
+  .modal-head { padding: 15px 18px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+  .modal-body { padding: 16px 18px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
+  .modal-foot { padding: 12px 18px; border-top: 1px solid var(--border); display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
+  .report-ta { width: 100%; min-height: 220px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); border-radius: 10px; padding: 11px; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.79rem; line-height: 1.58; }
+
+  .toast { position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%) translateY(18px); background: #102a43; color: #fff; padding: 10px 18px; border-radius: 999px; font-size: 0.84rem; font-weight: 700; opacity: 0; pointer-events: none; transition: all 0.25s; z-index: 200; }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  footer { text-align: center; padding: 20px; font-size: 0.76rem; color: var(--text-muted); border-top: 1px solid var(--border); }
+
+  @media (max-width: 920px) {
+    .logic-layout, .hub-grid { grid-template-columns: 1fr; }
+    .hero-stats { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    .conn-grid { grid-template-columns: repeat(2, 1fr); }
+    .stage-shell { padding: 14px; }
+    .grid-cell { width: 40px; height: 38px; font-size: 1rem; }
+  }
+</style>
+</head>
+<body>
+<div class="zebra-stripe"></div>
+
+<header>
+  <div class="header-inner">
+    <div class="brand" onclick="switchView('hub')">
+      <div class="brand-logo">🔗</div>
+      <div>
+        <h1>ZEBRA 두뇌 추리 &amp; 문화 은유 아케이드 <span class="pill">고사성어 × 영어 이디엄</span></h1>
+        <p>얼룩말영어학원 수현T · 동서양 고사성어·속담 × 영어 이디엄 4×4 연결 퍼즐(5라운드 · 20은유) + 실전 상황 문화 은유 퀴즈(10제)</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="btn" onclick="switchView('hub')">🏠 허브</button>
+      <button class="btn btn-primary" onclick="openReportModal()">📊 수현T 리포트</button>
+      <button class="btn" id="themeBtn" onclick="toggleTheme()" title="라이트/다크 모드">🌙</button>
+    </div>
+  </div>
+  <nav class="game-nav" aria-label="게임 탭">
+    <div class="game-nav-inner" id="gameNavInner"></div>
+  </nav>
+</header>
+
+<main id="appRoot"></main>
+
+<footer>
+  얼룩말영어학원 수현T · ZEBRA IDIOM &amp; METAPHOR LAB (v1.0) · 모든 추리·은유 기록은 브라우저 <code>localStorage</code>에 자동 저장됩니다.
+</footer>
+
+<div class="modal-backdrop" id="reportModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>📊 수현T 제출용 고사성어 &amp; 문화 은유 리포트</h3>
+      <button class="btn btn-sm" onclick="closeReportModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div>
+        <label for="studentNameInput" style="font-size:0.78rem;font-weight:800;color:var(--text-sub);display:block;margin-bottom:5px;">학생 이름 / 반 (예: 박서준 / 중2-S반)</label>
+        <input id="studentNameInput" class="text-input" placeholder="이름과 반을 입력하세요" oninput="updateStudentName()" />
+      </div>
+      <textarea id="reportText" class="report-ta" readonly></textarea>
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <span style="font-size:0.74rem;color:var(--text-muted);">모든 기록을 초기화할 때만 누르세요.</span>
+        <button class="btn btn-sm btn-danger" id="resetBtn" onclick="safeReset()">🗑️ 기록 초기화</button>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-emerald" onclick="copyReport()">📋 카톡·문자 제출용 복사</button>
+      <button class="btn btn-primary" onclick="closeReportModal()">닫기</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const STORAGE_KEY = 'zebra_idiom_metaphor_lab_v1';
+const APP_DATA = {"connect": [{"id": "cr_1", "title": "ROUND 01 · 결단 · 전화위복 · 비밀 · 작은 틈", "groups": [{"tier": "emerald", "tierLabel": "Lv.1 · 돌이킬 수 없는 결단", "theme": "다리를 불태우듯 퇴로를 끊고 승부를 걸다", "items": ["배수진 (背水陣)", "cross the Rubicon", "burn one's bridges", "point of no return"], "explain": "한신의 배수진(강을 등지고 싸움), 카이사르의 루비콘강 도하, 다리를 불태움(burn one's bridges) 모두 '물러설 곳 없는 최종 결단'의 은유입니다!"}, {"tier": "accent", "tierLabel": "Lv.2 · 불행 속 숨은 행운", "theme": "나쁜 일 뒤에도 좋은 면과 반전이 숨어 있다", "items": ["새옹지마 (塞翁之馬)", "전화위복 (轉禍爲福)", "silver lining", "blessing in disguise"], "explain": "먹구름 가장자리의 은빛 테두리(silver lining)와 변장한 축복(blessing in disguise)은 동양의 새옹지마·전화위복과 완벽히 맞닿아 있습니다!"}, {"tier": "violet", "tierLabel": "Lv.3 · 비밀이 새어 나가다", "theme": "숨겨 둔 비밀을 실수로 누설하다", "items": ["spill the beans", "let the cat out of the bag", "낮말은 새가 듣고", "give the game away"], "explain": "고대 그리스 투표용 콩을 엎지름(spill the beans), 자루 속 고양이를 놓침(let the cat out of the bag) 모두 '비밀 폭로'의 생생한 비유입니다!"}, {"tier": "amber", "tierLabel": "Lv.4 · 작은 틈이 큰 붕괴로", "theme": "사소한 균열을 방치하면 전체가 무너진다", "items": ["바늘 도둑이 소 도둑", "개미구멍이 둑 무너뜨림", "snowball effect", "the last straw"], "explain": "낙타 등을 부러뜨리는 마지막 지푸라기(the last straw)와 눈덩이 효과(snowball effect)는 작은 시작이 거대한 결과를 부르는 경고입니다!"}]}, {"id": "cr_2", "title": "ROUND 02 · 치명적 약점 · 어부지리 · 극한 용기 · 헛된 경고", "groups": [{"tier": "emerald", "tierLabel": "Lv.1 · 단 하나의 치명적 약점", "theme": "아무리 강해 보여도 꼭 숨어 있는 급소", "items": ["Achilles' heel", "chink in one's armor", "옥에 티 (玉에 티)", "weakest link"], "explain": "그리스 영웅 아킬레우스의 발뒤꿈치(Achilles' heel)와 갑옷의 작은 틈(chink in one's armor) 모두 치명적 급소를 뜻합니다!"}, {"tier": "accent", "tierLabel": "Lv.2 · 제3자의 뜻밖의 이득", "theme": "둘이 싸우다 지친 사이 구경꾼이 이익을 챙김", "items": ["어부지리 (漁夫之利)", "견토지쟁 (犬兎之爭)", "two dogs fight for a bone", "third party reaps the profit"], "explain": "도요새와 조개가 다투다 어부가 둘 다 잡는 '어부지리'와 개·토끼 싸움(견토지쟁)은 영어 속담 '두 개가 뼈다귀 두고 싸우면 셋째가 물고 간다'와 쌍둥이입니다!"}, {"tier": "violet", "tierLabel": "Lv.3 · 고통을 참고 정면 돌파", "theme": "피하기 힘든 어려운 일을 꾹 참고 해내다", "items": ["bite the bullet", "face the music", "와신상담 (臥薪嘗膽)", "grit one's teeth"], "explain": "마취약 없던 전장에서 총알을 깨물며 버틴(bite the bullet), 결과를 정면으로 맞서는(face the music), 섶에 누워 쓸개를 맛본(와신상담)의 인내와 용기입니다!"}, {"tier": "amber", "tierLabel": "Lv.4 · 거짓 경보로 신뢰 상실", "theme": "가짜 경고를 남발하다 진짜 위기 때 아무도 안 믿음", "items": ["cry wolf", "양치기 소년", "늑대가 나타났다!", "false alarm"], "explain": "이솝 우화에서 유래한 영어 이디엄 `cry wolf`는 한국어 '양치기 소년'과 100% 똑같은 신뢰 붕괴의 경고입니다!"}]}, {"id": "cr_3", "title": "ROUND 03 · 외면하는 진실 · 겉과 속 · 일석이조 · 너무 늦은 후회", "groups": [{"tier": "emerald", "tierLabel": "Lv.1 · 다 알면서 못 본 척하는 문제", "theme": "거대한 문제가 눈앞에 있는데 아무도 말 안 꺼냄", "items": ["elephant in the room", "벌거벗은 임금님", "눈 가리고 아웅", "bury one's head in the sand"], "explain": "방 안에 코끼리가 있는데 못 본 척하기(elephant in the room), 타조처럼 모래에 머리 박기(bury one's head in the sand) 모두 현실 도피의 은유입니다!"}, {"tier": "accent", "tierLabel": "Lv.2 · 한 번에 두 가지 이득", "theme": "하나의 행동으로 두 가지 목표를 동시에 달성", "items": ["일석이조 (一石二鳥)", "꿩 먹고 알 먹고", "kill two birds with one stone", "一挙両得 (일거양득)"], "explain": "한·중·일·영 4개 문화권이 신기하게도 '돌 하나로 새 두 마리 잡기(一石二鳥 = kill two birds with one stone)'라는 똑같은 이미지를 공유합니다!"}, {"tier": "violet", "tierLabel": "Lv.3 · 겉모습에 속지 마라", "theme": "화려한 껍데기 안에 숨은 함정이나 진짜 가치", "items": ["Trojan horse", "양두구육 (羊頭狗肉)", "don't judge a book by its cover", "wolf in sheep's clothing"], "explain": "양 머리를 걸고 개고기를 팜(양두구육), 양 탈을 쓴 늑대, 트로이 목마 모두 '겉과 속이 다른 기만'을 경계하는 지혜입니다!"}, {"tier": "amber", "tierLabel": "Lv.4 · 이미 지나간 일 후회 금지", "theme": "이미 엎질러진 일은 되돌릴 수 없으니 앞을 보라", "items": ["소 잃고 외양간 고치기", "복수불반분 (覆水不返盆)", "cry over spilled milk", "water under the bridge"], "explain": "엎질러진 물은 그릇에 못 담는다(복수불반분), 쏟은 우유 보고 울지 마라(cry over spilled milk), 다리 밑으로 흘러간 물(water under the bridge)!"}]}, {"id": "cr_4", "title": "ROUND 04 · 상처뿐인 승리 · 희귀함 · 과욕의 화 · 협력의 힘", "groups": [{"tier": "emerald", "tierLabel": "Lv.1 · 이겨도 얻은 게 없는 승리", "theme": "너무 큰 대가를 치러 패배나 다름없는 승리", "items": ["Pyrrhic victory", "상처뿐인 영광", "win the battle, lose the war", "빈 수레에 껍데기 승리"], "explain": "고대 에페이로스 왕 피로스가 로마군에 이기고도 병력을 다 잃어 '이런 승리를 한 번 더 하면 망한다'고 탄식한 데서 `Pyrrhic victory`가 유래했습니다!"}, {"tier": "accent", "tierLabel": "Lv.2 · 아주 드물게 일어나는 일", "theme": "평생에 몇 번 보기 힘들 만큼 극히 희귀함", "items": ["once in a blue moon", "가뭄에 콩 나듯", "few and far between", "백년하청 (百年河淸)"], "explain": "한 달에 보름달이 두 번 뜨는 진귀한 블루문(once in a blue moon)과 가뭄에 콩 나듯, 황하가 맑아지길 기다림(백년하청)의 희귀성 비유입니다!"}, {"tier": "violet", "tierLabel": "Lv.3 · 지나친 욕심이 화를 부름", "theme": "무리하게 욕심내다 가진 것까지 잃음", "items": ["과유불급 (過猶不及)", "황금알 낳는 거위 배 가르기", "bite off more than one can chew", "too much of a good thing"], "explain": "지나침은 모자람만 못하다(과유불급)와 삼킬 수 없을 만큼 크게 베어 물기(bite off more than one can chew) 모두 절제의 지혜를 담고 있습니다!"}, {"tier": "amber", "tierLabel": "Lv.4 · 함께 힘을 모으는 시너지", "theme": "혼자보다 여럿이 지혜를 모을 때 더 강해진다", "items": ["백지장도 맞들면 낫다", "two heads are better than one", "in the same boat", "동고동락 (同苦同樂)"], "explain": "같은 배를 타고(in the same boat) 두 머리를 맞대면(two heads are better than one) 가벼운 백지장도 훨씬 수월하게 들어 올릴 수 있습니다!"}]}, {"id": "cr_5", "title": "ROUND 05 · 위태로운 위험 · 시간의 가치 · 본질 꿰뚫기 · 끝까지 해냄", "groups": [{"tier": "emerald", "tierLabel": "Lv.1 · 머리 위에 매달린 위태로운 위험", "theme": "언제 터질지 모르는 아슬아슬한 위기 상태", "items": ["Sword of Damocles", "풍전등화 (風前燈火)", "on thin ice", "누란지위 (累卵之危)"], "explain": "말총 1가닥에 매달린 다모클레스의 칼(Sword of Damocles), 바람 앞 등불(풍전등화), 얇은 얼음 위(on thin ice), 쌓은 달걀(누란지위)!"}, {"tier": "accent", "tierLabel": "Lv.2 · 적기(타이밍)를 잡아라", "theme": "기회가 왔을 때 망설이지 말고 즉시 실행하라", "items": ["strike while the iron is hot", "쇠뿔도 단김에 빼라", "seize the day (Carpe Diem)", "make hay while the sun shines"], "explain": "쇠가 뜨거울 때 두드려라(strike while the iron is hot)와 쇠뿔도 단김에 빼라, 해 뜰 때 건초를 말려라 모두 '골든타임 실행'의 지혜입니다!"}, {"tier": "violet", "tierLabel": "Lv.3 · 핵심·정곡을 정확히 찌르다", "theme": "빙빙 돌리지 않고 본질을 단번에 정확히 짚어 냄", "items": ["hit the nail on the head", "정곡을 찌르다", "cut to the chase", "촌철살인 (寸鐵殺人)"], "explain": "못 대가리를 망치로 정확히 때림(hit the nail on the head)과 한 치 쇠붙이로 핵심을 찌름(촌철살인)은 명쾌한 통찰의 은유입니다!"}, {"tier": "amber", "tierLabel": "Lv.4 · 포기하지 않고 끝까지 가다", "theme": "어려움이 있어도 목표에 도달할 때까지 완주하다", "items": ["go the extra mile", "우공이산 (愚公移山)", "stick to one's guns", "마부작침 (磨斧作針)"], "explain": "1마일을 더 걸어감(go the extra mile), 산을 옮기는 우공이산, 도끼를 갈아 바늘을 만드는 마부작침 — 끝까지 밀고 가는 끈기의 은유입니다!"}]}], "idiom": [{"id": "iq_1", "title": "상황 #01 · 돌이킬 수 없는 최종 결단", "scene": "고3 수험생 민지가 모든 SNS 계정을 삭제하고 폰을 공부용 폴더폰으로 바꾼 뒤, “이제 절대 뒤돌아보지 않고 수능까지 끝까지 간다!”라고 선언했다.", "prompt": "민지의 행동에 가장 정확히 어울리는 [한자성어 × 영어 이디엄] 짝은?", "opts": [{"text": "배수진(背水陣)  ×  cross the Rubicon (루비콘강을 건너다)", "correct": true, "why": "완벽합니다! 카이사르가 로마로 진격하며 '주사위는 던져졌다'고 외친 루비콘강 도하와 한신의 배수진 모두 퇴로를 끊은 최종 결단입니다!"}, {"text": "새옹지마(塞翁之馬)  ×  once in a blue moon", "correct": false, "why": "새옹지마는 길흉화복의 반전, once in a blue moon은 '극히 드물게'라는 뜻입니다."}, {"text": "어부지리(漁夫之利)  ×  spill the beans", "correct": false, "why": "어부지리는 제3자의 이득, spill the beans는 비밀 폭로입니다."}], "origin": "🌍 역사 유래: 기원전 49년 율리우스 카이사르가 법적 경계선인 루비콘강을 군대와 함께 건너며 되돌릴 수 없는 결단을 내린 사건에서 유래!"}, {"id": "iq_2", "title": "상황 #02 · 위기 속에서 더 큰 기회를 얻다", "scene": "감기 때문에 꼭 가고 싶던 캠프에 못 가게 되어 속상했지만, 그 3일간 집에서 푹 쉬며 밀린 영어 구문을 완전히 정리해 다음 시험에서 생애 첫 1등급을 받았다!", "prompt": "이 상황에 딱 맞는 동서양 은유 짝은?", "opts": [{"text": "전화위복(轉禍爲福) · 새옹지마  ×  a blessing in disguise (변장한 축복)", "correct": true, "why": "정확합니다! 처음엔 불운처럼 보였지만(disguise) 알고 보니 축복이었던 상황 = `a blessing in disguise` / `every cloud has a silver lining`!"}, {"text": "풍전등화(風前燈火)  ×  on thin ice", "correct": false, "why": "둘 다 몹시 위태로운 위기 상태를 뜻합니다."}, {"text": "양두구육(羊頭狗肉)  ×  Trojan horse", "correct": false, "why": "겉과 속이 다른 기만·함정을 뜻합니다."}], "origin": "🌍 영어 표현 보너스: 'Every cloud has a silver lining.' (모든 먹구름 뒤에도 은빛 희망의 테두리가 있다!)"}, {"id": "iq_3", "title": "상황 #03 · 이기고도 남는 게 없는 허탈한 승리", "scene": "친구와 사소한 자존심 싸움에서 밤새 논쟁해 결국 말싸움은 이겼지만, 10년 지기 가장 친한 친구와 완전히 절교해 버려 마음만 텅 비었다.", "prompt": "이처럼 너무 큰 대가를 치러 패배나 다름없는 승리를 뜻하는 고급 영어 이디엄은?", "opts": [{"text": "a Pyrrhic victory (피로스의 승리 · 상처뿐인 영광)", "correct": true, "why": "완벽합니다! 수능 영어·시사 칼럼 단골 고급 표현! 이겼지만 치른 비용이 너무 커서 결국 진 것이나 다름없는 승리입니다!"}, {"text": "kill two birds with one stone (일석이조)", "correct": false, "why": "한 번에 두 가지 큰 이득을 얻는 최고의 효율을 뜻합니다."}, {"text": "hit the nail on the head (정곡을 찌르다)", "correct": false, "why": "핵심을 정확히 짚어 냈을 때 쓰는 칭찬 표현입니다."}], "origin": "🌍 역사 유래: 기원전 279년 아스쿨룸 전투에서 로마군을 꺾고도 정예병을 거의 다 잃은 피로스 왕의 탄식에서 유래!"}, {"id": "iq_4", "title": "상황 #04 · 모두가 아는데 아무도 입에 못 올리는 문제", "scene": "조별 과제 발표가 이틀 남았는데 핵심 자료를 맡은 조원이 1주일째 잠수 중이다. 단톡방에 모두 모여 폰트 색깔 얘기만 하면서 정작 가장 큰 문제에 대해선 아무도 말을 못 꺼낸다.", "prompt": "방 안에 버젓이 있는데도 모두가 애써 외면하는 이 거대한 문제를 가리키는 영어 은유는?", "opts": [{"text": "the elephant in the room (방 안의 코끼리)", "correct": true, "why": "정확합니다! 누구나 눈치채고 있지만 불편하거나 어색해서 아무도 먼저 언급하지 않는 명백하고 거대한 문제를 뜻합니다!"}, {"text": "the Trojan horse (트로이 목마)", "correct": false, "why": "겉으로는 선물 같지만 안에 위험이 숨어 있는 내부 침투 함정입니다."}, {"text": "once in a blue moon (극히 드물게)", "correct": false, "why": "빈도가 아주 드물 때 쓰는 시간 표현입니다."}], "origin": "🌍 실전 예문: 'Let's finally address the elephant in the room before our deadline.' (마감 전에 이제 드디어 방 안의 코끼리를 정면으로 다룹시다.)"}, {"id": "iq_5", "title": "상황 #05 · 머리 위에 매달린 아슬아슬한 위협", "scene": "기한을 넘긴 수행평가 미제출 경고가 걸린 채로, 언제 선생님께 불려 갈지 몰라 일주일 내내 조마조마한 마음으로 교실에 앉아 있다.", "prompt": "이처럼 언제 떨어질지 모르는 아슬아슬한 위험이 늘 머리 위에 드리운 상태를 뜻하는 동서양 짝은?", "opts": [{"text": "풍전등화(風前燈火) · 누란지위  ×  the Sword of Damocles (다모클레스의 칼)", "correct": true, "why": "최고의 인문 교양 연결! 권력과 안락함 위에도 말총 한 가닥에 매달린 칼이 언제 떨어질지 모르는 긴장 상태입니다!"}, {"text": "우공이산(愚公移山)  ×  go the extra mile", "correct": false, "why": "둘 다 묵묵히 끝까지 노력하는 끈기를 뜻합니다."}, {"text": "일석이조(一石二鳥)  ×  strike while the iron is hot", "correct": false, "why": "기회를 잡는 효율과 타이밍 표현입니다."}], "origin": "🌍 고전 유래: 왕의 부귀를 부러워한 신하 다모클레스를 왕좌에 앉히고, 머리 위에 말총 1가닥으로 날카로운 칼을 매달아 두었던 고대 시라쿠사 일화!"}, {"id": "iq_6", "title": "상황 #06 · 무료 게임 앱 속에 숨겨진 악성코드", "scene": "화려한 무료 배경화면 선물 앱인 줄 알고 설치했는데, 사실 그 안에 스마트폰 연락처와 인증번호를 몰래 빼내는 해킹 프로그램이 숨어 있었다!", "prompt": "이처럼 선의의 선물이나 정상적인 모습으로 위장해 내부로 침투하는 함정을 뜻하는 표현은?", "opts": [{"text": "Trojan horse (트로이 목마 · 겉은 선물, 속은 함정)", "correct": true, "why": "정확합니다! 현대 컴퓨터 보안에서 악성코드를 실제로 `Trojan(트로이 목마)`이라 부르는 이유가 바로 이 그리스 신화 은유입니다!"}, {"text": "Achilles' heel (아킬레우스의 발뒤꿈치)", "correct": false, "why": "외부 위장 침투가 아니라 본래 지닌 치명적 약점을 뜻합니다."}, {"text": "cry wolf (양치기 소년)", "correct": false, "why": "거짓 경보로 신뢰를 잃는 행동입니다."}], "origin": "🌍 신화 유래: 10년간 함락되지 않던 트로이 성에 그리스군이 거대한 나무 말 속에 병사를 숨겨 선물로 위장해 성문을 열게 한 오디세우스의 계책!"}, {"id": "iq_7", "title": "상황 #07 · 힘든 숙제를 꾹 참고 정면 돌파하다", "scene": "미루고 싶던 영어 에세이 초안 작성이 너무 막막했지만, 도망쳐 봤자 내일 더 힘들 뿐이라 마음을 굳게 먹고 타이머를 켜서 1시간 동안 끝내 버렸다!", "prompt": "피하고 싶은 고통스러운 과제를 이를 악물고 정면으로 해내는 태도에 어울리는 영어 이디엄은?", "opts": [{"text": "bite the bullet (총알을 깨물다 · 힘들어도 꾹 참고 정면 돌파하다)", "correct": true, "why": "완벽합니다! 불쾌하거나 어려운 일을 더 이상 미루지 않고 용기 있게 감수하고 실행할 때 원어민이 가장 즐겨 쓰는 표현입니다!"}, {"text": "spill the beans (비밀을 폭로하다)", "correct": false, "why": "비밀을 실수로 발설하는 뜻입니다."}, {"text": "bury one's head in the sand (현실을 외면하다)", "correct": false, "why": "정반대로 문제를 피하고 숨는 태도입니다."}], "origin": "🌍 역사 유래: 마취제가 없던 시절 전장 야전 병원에서 부상병이 고통을 참기 위해 납 총알을 입에 물고 버텼다는 이야기에서 유래!"}, {"id": "iq_8", "title": "상황 #08 · 거짓 경고를 남발하다 진짜 위기 때 외면당하다", "scene": "평소 장난으로 “나 오늘 진짜 아파서 조퇴해야 해!”를 5번이나 거짓말했던 친구가, 정작 진짜 독감에 걸렸을 때 아무도 믿어 주지 않아 곤란을 겪었다.", "prompt": "이 상황을 가장 정확히 찌르는 영어 이디엄과 동화 유래는?", "opts": [{"text": "cry wolf (늑대가 나타났다고 거짓 외침 · 양치기 소년)", "correct": true, "why": "완벽합니다! 신뢰는 쌓는 데 오래 걸리지만 거짓 경보 몇 번이면 한순간에 무너진다는 만국 공통의 교훈입니다!"}, {"text": "burn one's bridges (퇴로를 끊다)", "correct": false, "why": "돌아갈 다리를 불태워 결단하거나 관계를 영구 단절하는 뜻입니다."}, {"text": "face the music (책임을 정면으로 지다)", "correct": false, "why": "자기 행동의 결과를 회피하지 않고 받아들이는 태도입니다."}], "origin": "🌍 실전 예문: 'If you keep crying wolf, nobody will help when a real emergency strikes.'"}, {"id": "iq_9", "title": "상황 #09 · 기회는 뜨거울 때 잡아라!", "scene": "방금 영어 수업에서 완벽히 이해한 새 구문 원리가 머릿속에 생생히 살아 있을 때, 식기 전에 쉬는 시간 5분 만에 바로 복습 예문 3개를 직접 써 보았다!", "prompt": "이처럼 감각과 기회가 살아 있을 때 미루지 않고 즉시 실행하는 지혜 짝은?", "opts": [{"text": "쇠뿔도 단김에 빼라  ×  strike while the iron is hot (쇠가 뜨거울 때 두드려라)", "correct": true, "why": "정확합니다! 대장간에서 달궈진 쇠가 식으면 모양을 못 잡듯, 배운 직후 뜨거운 기억을 바로 인출할 때 효과가 극대화됩니다!"}, {"text": "소 잃고 외양간 고치기  ×  cry over spilled milk", "correct": false, "why": "이미 기회를 놓치고 뒤늦게 후회하는 상황입니다."}, {"text": "과유불급(過猶不及)  ×  bite off more than one can chew", "correct": false, "why": "능력을 넘겨 과욕을 부리는 상황입니다."}], "origin": "🌍 대장간 은유: 한국어 '단김(달아오른 김)'과 영어 'while the iron is hot'은 인류 대장간 기술에서 나온 완벽한 보편 은유입니다!"}, {"id": "iq_10", "title": "상황 #10 · 핵심 본질을 단번에 정확히 꿰뚫다", "scene": "30분간 빙빙 돌던 동아리 회의에서, 조용히 듣던 지수가 “결국 우리 예산 문제가 아니라 홍보 대상이 불명확한 게 핵심이야!”라며 본질을 1문장으로 정리했다.", "prompt": "지수의 명쾌한 한 마디를 칭찬하는 최고의 [한자성어 × 영어 이디엄] 짝은?", "opts": [{"text": "촌철살인(寸鐵殺人) · 정곡을 찌르다  ×  hit the nail on the head", "correct": true, "why": "완벽한 피날레! 망치로 못 머리 한가운데를 정확히 내려치듯(hit the nail on the head) 핵심을 1초 만에 맞혔습니다!"}, {"text": "어부지리(漁夫之利)  ×  let the cat out of the bag", "correct": false, "why": "제3자의 이득과 비밀 누설 표현입니다."}, {"text": "복수불반분(覆水不返盆)  ×  water under the bridge", "correct": false, "why": "이미 지나간 과거를 뜻하는 표현입니다."}], "origin": "🌍 실전 회화: 원어민이 상대의 통찰에 감탄할 때 가장 자연스럽게 쓰는 한 마디 — 'You really hit the nail on the head!'"}]};
+
+let state = loadState();
+let currentView = 'hub'; // 'hub' | 'logic' | 'connect' | 'idiom'
+let logicIdx = 0;
+let logicLang = 'ko'; // 'ko' | 'en' | 'both'
+let autoCross = true;
+let logicGrids = {}; // pid -> { g01, g02, g12, cluesChecked, errors }
+
+let connIdx = 0;
+let connSess = {}; // roundId -> { board, selected, solved, lives, failed }
+
+let idiomIdx = 0;
+let idiomSess = {};
+let resetArmed = false;
+
+function defaultState() {
+  return {
+    theme: 'light',
+    studentName: '',
+    logicDone: [],
+    connectDone: [],
+    idiomDone: []
+  };
+}
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('zebra_puzzle_idiom_arena_v1');
+    if (!raw) return defaultState();
+    const p = JSON.parse(raw);
+    const b = defaultState();
+    b.theme = p.theme || 'light';
+    b.studentName = p.studentName || '';
+    if (Array.isArray(p.logicDone)) b.logicDone = p.logicDone;
+    if (Array.isArray(p.connectDone)) b.connectDone = p.connectDone;
+    if (Array.isArray(p.idiomDone)) b.idiomDone = p.idiomDone;
+    return b;
+  } catch (e) { return defaultState(); }
+}
+function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} }
+function escapeAttr(str) { return String(str || '').split('&').join('&amp;').split('"').join('&quot;').split("'").join('&#39;').split('<').join('&lt;').split('>').join('&gt;'); }
+
+function applyTheme() {
+  document.documentElement.setAttribute('data-theme', state.theme === 'dark' ? 'dark' : 'light');
+  document.getElementById('themeBtn').textContent = state.theme === 'dark' ? '☀️' : '🌙';
+}
+function toggleTheme() { state.theme = state.theme === 'dark' ? 'light' : 'dark'; saveState(); applyTheme(); }
+
+let toastTimer = null;
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
+}
+
+function renderNav() {
+  const nav = document.getElementById('gameNavInner');
+  const totalDone = state.connectDone.length + state.idiomDone.length;
+  const totalAll = APP_DATA.connect.length + APP_DATA.idiom.length;
+  nav.innerHTML = `
+    <button class="nav-tab ${currentView==='hub'?'active':''}" onclick="switchView('hub')">🏠 전체 허브 <span class="nav-count">${totalDone}/${totalAll}</span></button>
+    <button class="nav-tab ${currentView==='connect'?'active':''}" onclick="switchView('connect')">🔗 4×4 고사성어·이디엄 연결 <span class="nav-count">${state.connectDone.length}/${APP_DATA.connect.length}</span></button>
+    <button class="nav-tab ${currentView==='idiom'?'active':''}" onclick="switchView('idiom')">💬 실전 상황 문화 은유 퀴즈 <span class="nav-count">${state.idiomDone.length}/${APP_DATA.idiom.length}</span></button>
+  `;
+}
+
+function switchView(v) {
+  currentView = v;
+  renderNav();
+  renderMain();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function renderMain() {
+  const root = document.getElementById('appRoot');
+  if (currentView === 'hub') root.innerHTML = renderHub();
+  else if (currentView === 'connect') root.innerHTML = renderConnect();
+  else if (currentView === 'idiom') root.innerHTML = renderIdiom();
+}
+
+/* ==================== HUB ==================== */
+function renderHub() {
+  const cPct = Math.round((state.connectDone.length / APP_DATA.connect.length) * 100);
+  const iPct = Math.round((state.idiomDone.length / APP_DATA.idiom.length) * 100);
+  return `
+    <section class="hero-stats">
+      <div class="stat-card">
+        <div class="stat-top"><span>🔗 4×4 은유 연결 퍼즐</span><span>${cPct}%</span></div>
+        <div class="stat-num" style="color:var(--violet)">${state.connectDone.length} / ${APP_DATA.connect.length} 라운드</div>
+        <div class="bar-track"><div class="bar-fill" style="width:${cPct}%;background:var(--violet)"></div></div>
+        <div style="font-size:0.74rem;color:var(--text-muted);">총 20개 동서양 은유 클러스터</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-top"><span>💬 실전 은유 상황 퀴즈</span><span>${iPct}%</span></div>
+        <div class="stat-num" style="color:var(--emerald)">${state.idiomDone.length} / ${APP_DATA.idiom.length} 스테이지</div>
+        <div class="bar-track"><div class="bar-fill" style="width:${iPct}%;background:var(--emerald)"></div></div>
+        <div style="font-size:0.74rem;color:var(--text-muted);">한자성어 × 영어 이디엄 × 역사 유래</div>
+      </div>
+    </section>
+
+    <section class="hub-grid">
+      <article class="hub-card">
+        <div class="hub-bar" style="background:#7c3aed"></div>
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <span class="order-tag" style="background:var(--violet-soft);color:var(--violet);">GAME 01 · 4×4 연결 퍼즐</span>
+            <span style="font-size:0.76rem;font-weight:800;color:var(--text-muted);">${state.connectDone.length}/${APP_DATA.connect.length} 완료</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+            <div class="hub-icon" style="background:var(--violet-soft)">🔗</div>
+            <div><div class="hub-title">고사성어·영어 이디엄 4×4 커넥트</div><div class="hub-sub">Cross-Cultural Metaphor Connections</div></div>
+          </div>
+          <p class="hub-desc">16개 카드에 뒤섞인 한국어 한자성어·속담과 영어·글로벌 이디엄을 숨은 공통 은유 4그룹으로 묶어 내는 두뇌 연결 퍼즐입니다.</p>
+        </div>
+        <div class="tag-row"><span class="mini-tag">#배수진×Rubicon</span><span class="mini-tag">#새옹지마×Silver Lining</span><span class="mini-tag">#20개 은유</span></div>
+        <button class="btn btn-violet" style="width:100%;justify-content:center;" onclick="switchView('connect')">▶ 4×4 연결 퍼즐 시작</button>
+      </article>
+
+      <article class="hub-card">
+        <div class="hub-bar" style="background:#059669"></div>
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <span class="order-tag" style="background:var(--emerald-soft);color:var(--emerald);">GAME 02 · 실전 문맥 적용</span>
+            <span style="font-size:0.76rem;font-weight:800;color:var(--text-muted);">${state.idiomDone.length}/${APP_DATA.idiom.length} 완료</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+            <div class="hub-icon" style="background:var(--emerald-soft)">💬</div>
+            <div><div class="hub-title">실전 상황 문화 은유 퀴즈</div><div class="hub-sub">History &amp; Idiom Context Arena</div></div>
+          </div>
+          <p class="hub-desc">피로스의 승리, 방 안의 코끼리, 다모클레스의 칼, 트로이 목마, 총알을 깨물다 등 수능·교양 필수 문화 은유 10개를 실전 상황과 역사 유래로 익힙니다.</p>
+        </div>
+        <div class="tag-row"><span class="mini-tag">#그리스·로마 유래</span><span class="mini-tag">#한자성어 대조</span><span class="mini-tag">#실전 10제</span></div>
+        <button class="btn btn-emerald" style="width:100%;justify-content:center;" onclick="switchView('idiom')">▶ 실전 은유 퀴즈 시작</button>
+      </article>
+    </section>
+  `;
+}
+
+/* ==================== GAME 1: ZEBRA LOGIC GRID ==================== */
+function getLogicState(p) {
+  if (!logicGrids[p.id]) {
+    const N = p.cats[0].length;
+    const mk = () => Array.from({ length: N }, () => Array(N).fill(0));
+    logicGrids[p.id] = {
+      g01: mk(), g02: mk(), g12: mk(),
+      cluesChecked: Array(p.clues.length).fill(false),
+      errCells: [],
+      solved: state.logicDone.includes(p.id)
+    };
+  }
+  return logicGrids[p.id];
+}
+
+function selectLogic(idx) { logicIdx = idx; renderMain(); }
+function setLogicLang(l) { logicLang = l; renderMain(); }
+function toggleAutoCross() { autoCross = !autoCross; showToast(autoCross ? '✅ 자동 ✕ 소거 도우미 ON' : '⚙️ 수동 모드 (직접 ✕ 표시)'); renderMain(); }
+function toggleClueCheck(ci) {
+  const p = APP_DATA.logic[logicIdx];
+  const st = getLogicState(p);
+  st.cluesChecked[ci] = !st.cluesChecked[ci];
+  renderMain();
+}
+
+function clickLogicCell(gridKey, r, c) {
+  const p = APP_DATA.logic[logicIdx];
+  const st = getLogicState(p);
+  const g = st[gridKey];
+  const N = p.cats[0].length;
+  st.errCells = [];
+  // Cycle: 0 (empty) -> 1 (X) -> 2 (O) -> 0 (empty)
+  const nextVal = (g[r][c] + 1) % 3;
+  g[r][c] = nextVal;
+  if (nextVal === 2 && autoCross) {
+    for (let i = 0; i < N; i++) {
+      if (i !== c && g[r][i] === 0) g[r][i] = 1;
+      if (i !== r && g[i][c] === 0) g[i][c] = 1;
+    }
+  }
+  renderMain();
+}
+
+function resetLogicGrid() {
+  const p = APP_DATA.logic[logicIdx];
+  delete logicGrids[p.id];
+  showToast('↺ 추리 그리드를 초기화했습니다.');
+  renderMain();
+}
+
+function getTrueVal(p, gridKey, r, c) {
+  if (gridKey === 'g01') return p.solution[r].c1 === c ? 2 : 1;
+  if (gridKey === 'g02') return p.solution[r].c2 === c ? 2 : 1;
+  // g12: row is cat1 (r), col is cat2 (c)
+  const found = p.solution.find(x => x.c1 === r);
+  return (found && found.c2 === c) ? 2 : 1;
+}
+
+function logicHint() {
+  const p = APP_DATA.logic[logicIdx];
+  const st = getLogicState(p);
+  const N = p.cats[0].length;
+  // Prefer revealing an unfound ✓ in g01 or g02
+  for (const gk of ['g01', 'g02', 'g12']) {
+    for (let r = 0; r < N; r++) {
+      for (let c = 0; c < N; c++) {
+        if (getTrueVal(p, gk, r, c) === 2 && st[gk][r][c] !== 2) {
+          st[gk][r][c] = 2;
+          if (autoCross) {
+            for (let i = 0; i < N; i++) {
+              if (i !== c && st[gk][r][i] === 0) st[gk][r][i] = 1;
+              if (i !== r && st[gk][i][c] === 0) st[gk][i][c] = 1;
+            }
+          }
+          showToast('💡 정답 확정(✓) 칸 1개를 힌트로 열어 드렸습니다!');
+          renderMain();
+          return;
+        }
+      }
+    }
+  }
+  showToast('✅ 이미 모든 정답 칸(✓)이 채워져 있습니다! [정답 제출]을 눌러 보세요.');
+}
+
+function checkLogicErrors() {
+  const p = APP_DATA.logic[logicIdx];
+  const st = getLogicState(p);
+  const N = p.cats[0].length;
+  const errs = [];
+  for (const gk of ['g01', 'g02', 'g12']) {
+    for (let r = 0; r < N; r++) {
+      for (let c = 0; c < N; c++) {
+        const cur = st[gk][r][c];
+        if (cur !== 0 && cur !== getTrueVal(p, gk, r, c)) {
+          errs.push(`${gk}_${r}_${c}`);
+        }
+      }
+    }
+  }
+  st.errCells = errs;
+  if (errs.length === 0) showToast('👏 지금까지 표시한 칸 중 오류가 단 1개도 없습니다!');
+  else showToast(`⚠️ 빨간 테두리 ${errs.length}칸이 단서와 모순됩니다!`);
+  renderMain();
+}
+
+function submitLogic() {
+  const p = APP_DATA.logic[logicIdx];
+  const st = getLogicState(p);
+  const N = p.cats[0].length;
+  // Verify g01 and g02 have exact N correct checkmarks (no wrong checkmarks)
+  let ok = true;
+  for (const gk of ['g01', 'g02']) {
+    let oCount = 0;
+    for (let r = 0; r < N; r++) {
+      for (let c = 0; c < N; c++) {
+        const tv = getTrueVal(p, gk, r, c);
+        if (st[gk][r][c] === 2) {
+          oCount++;
+          if (tv !== 2) ok = false;
+        } else if (tv === 2) {
+          ok = false;
+        }
+      }
+    }
+    if (oCount !== N) ok = false;
+  }
+  if (ok) {
+    st.solved = true;
+    st.errCells = [];
+    // Auto-fill g12 cleanly too
+    for (let r = 0; r < N; r++) {
+      for (let c = 0; c < N; c++) st.g12[r][c] = getTrueVal(p, 'g12', r, c);
+    }
+    if (!state.logicDone.includes(p.id)) { state.logicDone.push(p.id); saveState(); renderNav(); }
+    showToast('🎉 완벽한 논리 추리 성공! 진실을 밝혀냈습니다!');
+  } else {
+    checkLogicErrors();
+    showToast('🔎 아직 모든 확정(✓) 칸이 완성되지 않았거나 오류가 있습니다! (상단 2개 표에 ✓를 모두 채워 주세요)');
+  }
+  renderMain();
+}
+
+function cellSymbol(v) { return v === 2 ? '✓' : (v === 1 ? '✕' : ''); }
+function cellClass(st, gk, r, c) {
+  const v = st[gk][r][c];
+  const err = st.errCells.includes(`${gk}_${r}_${c}`) ? ' err-flash' : '';
+  return 'grid-cell' + (v === 2 ? ' val-o' : (v === 1 ? ' val-x' : '')) + err;
+}
+
+function renderLogic() {
+  const p = APP_DATA.logic[logicIdx];
+  const st = getLogicState(p);
+  const N = p.cats[0].length;
+  const dots = APP_DATA.logic.map((it, i) => `<button class="case-dot ${i===logicIdx?'active':''} ${state.logicDone.includes(it.id)?'done':''}" onclick="selectLogic(${i})">${i+1}</button>`).join('');
+
+  // Build classic L-shaped Logic Grid:
+  // Top columns: Cat1 (N cols) | Cat2 (N cols)
+  // Top rows:    Cat0 (N rows) -> subgrids g01 | g02
+  // Bottom rows: Cat2 (Wait: to match Cat1 on top cols cleanly, let's put Cat1 on top-left cols & Cat2 on top-right cols; bottom rows = Cat2 paired with Cat1!)
+  // Let's keep indices crystal clear: g12[r=cat1][c=cat2] -> so if bottom-left rows are Cat2 (c=0..N-1) and cols are Cat1 (r=0..N-1), cell is g12[col][row].
+  let tbl = `<table class="logic-tbl"><thead>`;
+  tbl += `<tr><td class="dead" colspan="2"></td><th class="cat-head thick-r" colspan="${N}">${p.catNames[1]}</th><th class="cat-head" colspan="${N}">${p.catNames[2]}</th></tr>`;
+  tbl += `<tr><td class="dead" colspan="2"></td>`;
+  for (let c = 0; c < N; c++) tbl += `<th class="sub-col ${c===N-1?'thick-r':''}">${p.cats[1][c]}</th>`;
+  for (let c = 0; c < N; c++) tbl += `<th class="sub-col">${p.cats[2][c]}</th>`;
+  tbl += `</tr></thead><tbody>`;
+
+  // Upper block: rows = Cat0 (0..N-1)
+  for (let r = 0; r < N; r++) {
+    const bCls = r === N - 1 ? ' thick-b' : '';
+    tbl += `<tr>`;
+    if (r === 0) tbl += `<th class="cat-head thick-b" rowspan="${N}" style="writing-mode:vertical-rl;letter-spacing:2px;">${p.catNames[0]}</th>`;
+    tbl += `<th class="sub-row${bCls}">${p.cats[0][r]}</th>`;
+    for (let c = 0; c < N; c++) {
+      const rCls = c === N - 1 ? ' thick-r' : '';
+      tbl += `<td class="${cellClass(st,'g01',r,c)}${rCls}${bCls}" onclick="clickLogicCell('g01',${r},${c})">${cellSymbol(st.g01[r][c])}</td>`;
+    }
+    for (let c = 0; c < N; c++) {
+      tbl += `<td class="${cellClass(st,'g02',r,c)}${bCls}" onclick="clickLogicCell('g02',${r},${c})">${cellSymbol(st.g02[r][c])}</td>`;
+    }
+    tbl += `</tr>`;
+  }
+
+  // Lower-left block: rows = Cat2 (c2 = 0..N-1), cols = Cat1 (c1 = 0..N-1), using st.g12[c1][c2]
+  for (let c2 = 0; c2 < N; c2++) {
+    tbl += `<tr>`;
+    if (c2 === 0) tbl += `<th class="cat-head" rowspan="${N}" style="writing-mode:vertical-rl;letter-spacing:2px;">${p.catNames[2]}</th>`;
+    tbl += `<th class="sub-row">${p.cats[2][c2]}</th>`;
+    for (let c1 = 0; c1 < N; c1++) {
+      const rCls = c1 === N - 1 ? ' thick-r' : '';
+      tbl += `<td class="${cellClass(st,'g12',c1,c2)}${rCls}" onclick="clickLogicCell('g12',${c1},${c2})">${cellSymbol(st.g12[c1][c2])}</td>`;
+    }
+    tbl += `<td class="dead" colspan="${N}"></td></tr>`;
+  }
+  tbl += `</tbody></table>`;
+
+  return `
+    <div class="stage-shell">
+      <div class="stage-header">
+        <div>
+          <span class="order-tag" style="background:var(--accent-soft);color:var(--accent);">🦓 ${p.level}</span>
+          <h2 style="font-size:1.12rem;font-weight:900;margin-top:5px;">${p.title}</h2>
+        </div>
+        <div class="stage-dots">${dots}</div>
+      </div>
+
+      <div class="callout accent">
+        <strong>📖 사건 개요:</strong> ${logicLang==='en' ? p.storyEn : (logicLang==='both' ? `${p.story}<div style="margin-top:4px;font-family:Georgia,serif;color:var(--text-sub);">${p.storyEn}</div>` : p.story)}
+      </div>
+
+      <div class="logic-layout">
+        <div class="clue-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:10px;">
+            <strong style="font-size:0.86rem;">🔍 정독 단서 (클릭하면 완료 취소선)</strong>
+            <div style="display:flex;gap:4px;">
+              <button class="btn btn-sm ${logicLang==='ko'?'btn-primary':''}" onclick="setLogicLang('ko')">한글</button>
+              <button class="btn btn-sm ${logicLang==='en'?'btn-primary':''}" onclick="setLogicLang('en')">English</button>
+              <button class="btn btn-sm ${logicLang==='both'?'btn-primary':''}" onclick="setLogicLang('both')">한·영</button>
+            </div>
+          </div>
+          ${p.clues.map((cl, ci) => `
+            <div class="clue-item ${st.cluesChecked[ci]?'checked':''}" onclick="toggleClueCheck(${ci})">
+              <span class="clue-num">${ci+1}</span>
+              <div>
+                ${logicLang!=='en' ? `<div>${cl.ko}</div>` : ''}
+                ${logicLang!=='ko' ? `<div style="font-family:Georgia,serif;font-size:0.82rem;color:var(--accent);">${cl.en}</div>` : ''}
+              </div>
+            </div>
+          `).join('')}
+          <div style="margin-top:10px;padding-top:10px;border-top:1px dashed var(--border);font-size:0.76rem;color:var(--text-muted);">
+            💡 <strong>조작법:</strong> 표 칸을 클릭하면 <strong>빈칸 ➔ ✕(제외) ➔ ✓(확정)</strong> 순으로 바뀝니다!
+          </div>
+        </div>
+
+        <div>
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;margin-bottom:10px;">
+            <button class="btn btn-sm ${autoCross?'btn-emerald':''}" onclick="toggleAutoCross()">${autoCross?'⚡ 자동 ✕ 소거 ON':'⚙️ 자동 ✕ 소거 OFF'}</button>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button class="btn btn-sm" onclick="logicHint()">💡 힌트 1칸</button>
+              <button class="btn btn-sm" onclick="checkLogicErrors()">🔎 오류 점검</button>
+              <button class="btn btn-sm" onclick="resetLogicGrid()">↺ 초기화</button>
+              <button class="btn btn-sm btn-primary" onclick="submitLogic()">✅ 정답 제출</button>
+            </div>
+          </div>
+          <div class="grid-wrap">${tbl}</div>
+        </div>
+      </div>
+
+      ${st.solved ? `
+        <div class="callout emerald" style="margin-top:16px;">
+          <strong>🏆 사건 해결 완료!</strong> ${p.explain}
+          <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
+            ${logicIdx < APP_DATA.logic.length - 1
+              ? `<button class="btn btn-primary" onclick="selectLogic(${logicIdx+1})">다음 미스터리 사건 ▶</button>`
+              : `<button class="btn btn-violet" onclick="switchView('connect')">🔗 4×4 문화 은유 연결 퍼즐로 이동 ▶</button>`}
+          </div>
+        </div>
+      ` : ''}
+    </div>
+  `;
+}
+
+/* ==================== GAME 2: 4x4 METAPHOR CONNECT ==================== */
+function shuffleArr(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+function getConnSess(round) {
+  if (!connSess[round.id]) {
+    const tiles = round.groups.flatMap((g, gi) => g.items.map(text => ({ text, gi })));
+    connSess[round.id] = {
+      board: shuffleArr(tiles),
+      selected: [],
+      solvedGroups: [], // array of gi
+      lives: 4,
+      msg: ''
+    };
+  }
+  return connSess[round.id];
+}
+function selectConnRound(idx) { connIdx = idx; renderMain(); }
+function toggleConnTile(text) {
+  const r = APP_DATA.connect[connIdx];
+  const s = getConnSess(r);
+  if (s.solvedGroups.length === 4) return;
+  if (s.selected.includes(text)) {
+    s.selected = s.selected.filter(x => x !== text);
+  } else {
+    if (s.selected.length >= 4) { showToast('최대 4개까지 선택할 수 있습니다!'); return; }
+    s.selected.push(text);
+  }
+  renderMain();
+}
+function shuffleConnBoard() {
+  const r = APP_DATA.connect[connIdx];
+  const s = getConnSess(r);
+  s.board = shuffleArr(s.board);
+  renderMain();
+}
+function clearConnSelect() {
+  const r = APP_DATA.connect[connIdx];
+  getConnSess(r).selected = [];
+  renderMain();
+}
+function resetConnRound() {
+  const r = APP_DATA.connect[connIdx];
+  delete connSess[r.id];
+  showToast('↺ 이 라운드를 처음부터 다시 시작합니다!');
+  renderMain();
+}
+function hintConnGroup() {
+  const r = APP_DATA.connect[connIdx];
+  const s = getConnSess(r);
+  const remIdx = r.groups.findIndex((_, gi) => !s.solvedGroups.includes(gi));
+  if (remIdx === -1) return;
+  const g = r.groups[remIdx];
+  s.selected = [g.items[0], g.items[1]];
+  s.msg = `💡 힌트: [${g.tierLabel}]에 속하는 2개 카드를 먼저 골라 드렸습니다! 같은 은유 2개를 더 찾아 보세요!`;
+  renderMain();
+}
+function submitConnSelect() {
+  const r = APP_DATA.connect[connIdx];
+  const s = getConnSess(r);
+  if (s.selected.length !== 4) { showToast('4개 카드를 선택해 주세요!'); return; }
+  const pickedObjs = s.selected.map(txt => s.board.find(x => x.text === txt)).filter(Boolean);
+  const counts = {};
+  pickedObjs.forEach(o => { counts[o.gi] = (counts[o.gi] || 0) + 1; });
+  const maxMatchGi = Object.keys(counts).reduce((a, b) => counts[a] > counts[b] ? a : b);
+  const maxCnt = counts[maxMatchGi];
+
+  if (maxCnt === 4) {
+    const gi = parseInt(maxMatchGi, 10);
+    s.solvedGroups.push(gi);
+    s.board = s.board.filter(x => x.gi !== gi);
+    s.selected = [];
+    s.msg = `✅ [${r.groups[gi].tierLabel}] 연결 성공!`;
+    if (s.solvedGroups.length === 4) {
+      if (!state.connectDone.includes(r.id)) { state.connectDone.push(r.id); saveState(); renderNav(); }
+      showToast('🏆 4개 은유 그룹 완벽 연결 완료!');
+    } else {
+      showToast(`✨ 그룹 발견! (${s.solvedGroups.length}/4)`);
+    }
+  } else {
+    s.lives = Math.max(0, s.lives - 1);
+    if (maxCnt === 3) {
+      s.msg = '🔥 아깝습니다! 3개가 같은 그룹이고 딱 1개만 달라요! (One away!)';
+      showToast('🔥 3개 적중! 딱 1개만 바꿔 보세요!');
+    } else {
+      s.msg = '❌ 공통 은유가 맞지 않습니다. 한자성어와 영어 이디엄의 비유 이미지를 연결해 보세요!';
+      showToast('❌ 다시 조합해 보세요!');
+    }
+    if (s.lives === 0) {
+      s.msg += ' (기회가 0이지만 계속 연습하거나 [↺ 다시 도전]할 수 있어요!)';
+    }
+  }
+  renderMain();
+}
+
+function renderConnect() {
+  const r = APP_DATA.connect[connIdx];
+  const s = getConnSess(r);
+  const dots = APP_DATA.connect.map((it, i) => `<button class="case-dot ${i===connIdx?'active':''} ${state.connectDone.includes(it.id)?'done':''}" onclick="selectConnRound(${i})">${i+1}</button>`).join('');
+  const lifeDots = [0,1,2,3].map(i => `<span class="life-dot ${i >= s.lives ? 'lost' : ''}"></span>`).join('');
+
+  return `
+    <div class="stage-shell">
+      <div class="stage-header">
+        <div>
+          <span class="order-tag" style="background:var(--violet-soft);color:var(--violet);">🔗 4×4 고사성어 · 영어 이디엄 연결</span>
+          <h2 style="font-size:1.12rem;font-weight:900;margin-top:5px;">${r.title}</h2>
+        </div>
+        <div class="stage-dots">${dots}</div>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+        <span style="font-size:0.84rem;font-weight:800;color:var(--text-sub);">공통된 비유·은유를 공유하는 카드 <strong>4개</strong>를 골라 [연결 제출]을 누르세요!</span>
+        <div style="display:flex;align-items:center;gap:8px;font-size:0.8rem;font-weight:800;">
+          <span>남은 기회:</span><span class="life-dots">${lifeDots}</span>
+        </div>
+      </div>
+
+      ${s.msg ? `<div class="callout ${s.msg.startsWith('✅')?'emerald':(s.msg.startsWith('💡')?'accent':(s.msg.startsWith('🔥')?'amber':'rose'))}">${s.msg}</div>` : ''}
+
+      ${s.solvedGroups.map(gi => {
+        const g = r.groups[gi];
+        return `
+          <div class="solved-group ${g.tier}">
+            <div style="font-size:0.76rem;font-weight:900;opacity:0.88;">${g.tierLabel} — ${g.theme}</div>
+            <div style="font-size:0.95rem;font-weight:900;margin:4px 0;">${g.items.join('  ·  ')}</div>
+            <div style="font-size:0.8rem;color:var(--text-sub);">${g.explain}</div>
+          </div>
+        `;
+      }).join('')}
+
+      ${s.board.length > 0 ? `
+        <div class="conn-grid">
+          ${s.board.map(t => {
+            const sel = s.selected.includes(t.text);
+            return `<button class="conn-tile ${sel?'selected':''}" data-txt="${escapeAttr(t.text)}" onclick="toggleConnTile(this.dataset.txt)">${t.text}</button>`;
+          }).join('')}
+        </div>
+        <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;">
+          <button class="btn" onclick="shuffleConnBoard()">🔀 섞기</button>
+          <button class="btn" onclick="clearConnSelect()" ${s.selected.length===0?'disabled':''}>✕ 선택 해제</button>
+          <button class="btn" onclick="hintConnGroup()">💡 힌트 (2장 표시)</button>
+          <button class="btn btn-violet" onclick="submitConnSelect()" ${s.selected.length!==4?'disabled':''}>✅ 4장 연결 제출 (${s.selected.length}/4)</button>
+          <button class="btn btn-sm" onclick="resetConnRound()">↺ 다시 도전</button>
+        </div>
+      ` : `
+        <div class="callout emerald" style="text-align:center;">
+          <strong>🏆 ROUND ${connIdx+1} 은유 연결 완벽 정복!</strong>
+          <div style="margin-top:10px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+            ${connIdx < APP_DATA.connect.length - 1
+              ? `<button class="btn btn-primary" onclick="selectConnRound(${connIdx+1})">다음 4×4 라운드 도전 ▶</button>`
+              : `<button class="btn btn-emerald" onclick="switchView('idiom')">💬 실전 상황 은유 퀴즈로 이동 ▶</button>`}
+            <button class="btn" onclick="resetConnRound()">↺ 다시 플레이</button>
+          </div>
+        </div>
+      `}
+    </div>
+  `;
+}
+
+/* ==================== GAME 3: 실전 상황 문화 은유 퀴즈 ==================== */
+function selectIdiom(idx) { idiomIdx = idx; renderMain(); }
+function pickIdiom(id, idx) {
+  if (!idiomSess[id]) idiomSess[id] = { tried:[], done:false };
+  const s = idiomSess[id];
+  if (s.done) return;
+  const item = APP_DATA.idiom[idiomIdx];
+  if (!s.tried.includes(idx)) s.tried.push(idx);
+  if (item.opts[idx].correct) {
+    s.done = true;
+    if (!state.idiomDone.includes(item.id)) { state.idiomDone.push(item.id); saveState(); renderNav(); }
+    showToast('💬 동서양 문화 은유 매칭 성공!');
+  } else {
+    showToast('🔎 상황의 핵심 감정을 은유 이미지와 다시 연결해 보세요!');
+  }
+  renderMain();
+}
+function nextIdiom() {
+  if (idiomIdx < APP_DATA.idiom.length - 1) { idiomIdx++; renderMain(); }
+  else { showToast('🏆 실전 문화 은유 10제 완주!'); switchView('hub'); }
+}
+function renderIdiom() {
+  const item = APP_DATA.idiom[idiomIdx];
+  const s = idiomSess[item.id] || { tried:[], done:false };
+  const dots = APP_DATA.idiom.map((it, i) => `<button class="case-dot ${i===idiomIdx?'active':''} ${state.idiomDone.includes(it.id)?'done':''}" onclick="selectIdiom(${i})">${i+1}</button>`).join('');
+  return `
+    <div class="stage-shell">
+      <div class="stage-header">
+        <div>
+          <span class="order-tag" style="background:var(--emerald-soft);color:var(--emerald);">💬 실전 상황 은유 매칭</span>
+          <h2 style="font-size:1.12rem;font-weight:900;margin-top:5px;">${item.title}</h2>
+        </div>
+        <div class="stage-dots">${dots}</div>
+      </div>
+
+      <div class="callout violet"><strong>🎬 상황:</strong> ${item.scene}</div>
+      <div style="font-size:0.85rem;font-weight:900;color:var(--text-sub);margin-bottom:9px;">🎯 ${item.prompt}</div>
+      <div class="choice-list">
+        ${item.opts.map((o, i) => {
+          const tr = s.tried.includes(i);
+          const cls = (s.done && o.correct) ? 'correct' : (tr && !o.correct ? 'wrong' : '');
+          return `<button class="choice-card ${cls}" ${s.done?'disabled':''} onclick="pickIdiom('${item.id}',${i})">
+            <div style="font-weight:800;">${o.text}</div>
+            ${(tr || (s.done && o.correct)) ? `<div style="font-size:0.8rem;margin-top:5px;color:${o.correct?'var(--emerald)':'var(--rose)'};">${o.correct?'✅':'❌'} ${o.why}</div>` : ''}
+          </button>`;
+        }).join('')}
+      </div>
+      ${s.done ? `
+        <div class="callout emerald">
+          <strong>${item.origin}</strong>
+          <div style="margin-top:10px;"><button class="btn btn-primary" onclick="nextIdiom()">다음 문화 은유 상황 ▶</button></div>
+        </div>
+      ` : ''}
+    </div>
+  `;
+}
+
+/* ==================== 리포트 모달 ==================== */
+function openReportModal() {
+  resetArmed = false;
+  document.getElementById('resetBtn').textContent = '🗑️ 기록 초기화';
+  document.getElementById('studentNameInput').value = state.studentName || '';
+  buildReport();
+  document.getElementById('reportModal').classList.add('open');
+}
+function closeReportModal() { document.getElementById('reportModal').classList.remove('open'); }
+function updateStudentName() { state.studentName = document.getElementById('studentNameInput').value; saveState(); buildReport(); }
+function buildReport() {
+  const d = new Date();
+  const today = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  const name = (state.studentName || '').trim() || '(이름/반 미입력)';
+  const totDone = state.connectDone.length + state.idiomDone.length;
+  const totAll = APP_DATA.connect.length + APP_DATA.idiom.length;
+  const text = [
+    '[얼룩말영어학원 ZEBRA 고사성어 & 문화 은유 랩 리포트]',
+    `📅 날짜: ${today} | 👤 학생: ${name}`,
+    `🏆 전체 미션 달성: ${totDone}/${totAll} (${Math.round((totDone/totAll)*100)}%)`,
+    '--------------------------------',
+    `• 🔗 4×4 고사성어·이디엄 연결: ${state.connectDone.length}/${APP_DATA.connect.length} 라운드 완주`,
+    `• 💬 실전 상황 문화 은유 퀴즈: ${state.idiomDone.length}/${APP_DATA.idiom.length} 스테이지 완료`,
+    '--------------------------------',
+    '수현T 확인 부탁드립니다 ^^'
+  ].join('\n');
+  document.getElementById('reportText').value = text;
+}
+function copyReport() {
+  const ta = document.getElementById('reportText');
+  ta.select();
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(ta.value).then(() => showToast('📋 리포트가 복사되었습니다!'));
+  } else {
+    document.execCommand('copy');
+    showToast('📋 리포트가 복사되었습니다!');
+  }
+}
+function safeReset() {
+  const btn = document.getElementById('resetBtn');
+  if (!resetArmed) { resetArmed = true; btn.textContent = '⚠️ 한 번 더 클릭하면 초기화'; return; }
+  const keepTheme = state.theme;
+  state = defaultState();
+  state.theme = keepTheme;
+  logicGrids = {};
+  connSess = {};
+  idiomSess = {};
+  logicIdx = 0; connIdx = 0; idiomIdx = 0;
+  saveState();
+  closeReportModal();
+  renderNav();
+  renderMain();
+  showToast('🗑️ 모든 기록을 초기화했습니다.');
+}
+
+document.getElementById('reportModal').addEventListener('click', e => { if (e.target.id === 'reportModal') closeReportModal(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeReportModal(); });
+
+applyTheme();
+renderNav();
+renderMain();
+</script>
+</body>
+</html>
